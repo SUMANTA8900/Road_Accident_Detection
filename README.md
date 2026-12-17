@@ -9,7 +9,7 @@ An AI-powered student prototype for detecting road accidents in uploaded video a
 - [Tamanesh Das](https://github.com/tamanesh13)
 - [Sumanta Singha](https://github.com/SUMANTA8900)
 - [Ayan Biswas](https://github.com/Ayan45-18)
-- [Argha Dhang] (https://github.com/ArghaDhang)
+- Argha Dhang (https://github.com/ArghaDhang)
 
 ## Features
 
