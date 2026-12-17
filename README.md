@@ -101,9 +101,8 @@ Use separate terminals and keep them open. Start MongoDB first.
 **AI service:**
 
 ```powershell
-cd "C:\path\to\accident-response-project\ai-engine"
-.\.venv\Scripts\Activate.ps1
-python -m uvicorn main:app --host 127.0.0.1 --port 8000
+cd "D:\AIML mini project\accident-response-project\ai-engine"
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
 The API documentation is available at http://localhost:8000/docs.
@@ -111,15 +110,15 @@ The API documentation is available at http://localhost:8000/docs.
 **Backend:**
 
 ```powershell
-cd "C:\path\to\accident-response-project\control-backend"
+cd "D:\AIML mini project\accident-response-project\control-backend"
 node server.js
 ```
 
 **Dashboard:**
 
 ```powershell
-cd "C:\path\to\accident-response-project\dashboard-frontend"
-python -m http.server 5500
+cd "D:\AIML mini project\accident-response-project\dashboard-frontend"
+python -m http.server 5500 --bind 127.0.0.1
 ```
 
 Open http://localhost:5500. The dashboard currently expects the backend at `http://localhost:3000`; update `API_BASE` in `dashboard-frontend/app.js` if that address changes.
