@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 3
+names: ['accident', 'fire', 'vehicle']
+
+roboflow:
+  workspace: originaldataset-671hx
+  project: incident-detection-and-classification-bizi3
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/originaldataset-671hx/incident-detection-and-classification-bizi3/dataset/2
