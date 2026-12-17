@@ -4,6 +4,12 @@ An AI-powered student prototype for detecting road accidents in uploaded video a
 
 > This is a demonstration prototype, not an emergency response service. It does not contact emergency services or obtain GPS coordinates from uploaded video. The location is selected by the user.
 
+## Contributors
+
+- [Tamanesh Das](https://github.com/tamanesh13)
+- [Sumanta Singha](https://github.com/SUMANTA8900)
+- [Ayan Biswas](https://github.com/Ayan45-18)
+
 ## Features
 
 - Upload a road video and select its location on a map.
