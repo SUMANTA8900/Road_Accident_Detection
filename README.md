@@ -1,4 +1,4 @@
-# Accident Response System
+# Road Accident Detection and Emergency Response 
 
 An AI-powered student prototype for detecting road accidents in uploaded video and presenting alerts in a control-room dashboard. A YOLOv8 model analyzes video frames; a Node.js backend saves confirmed detections and broadcasts them to a browser dashboard with a map and incident history.
 
