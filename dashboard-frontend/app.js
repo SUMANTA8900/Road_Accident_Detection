@@ -9,6 +9,27 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors",
 }).addTo(map);
 
+function responderIcon(type) {
+  const label = type === "hospital" ? "H" : type === "police" ? "P" : "R";
+  const color = type === "hospital" ? "#15803d" : type === "police" ? "#7e22ce" : "#475569";
+  return L.divIcon({ className: "responder-icon", html: `<span style="background:${color}">${label}</span>`, iconSize: [32, 32], iconAnchor: [16, 16] });
+}
+
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => {
+  const box = L.DomUtil.create("div", "map-legend");
+  box.innerHTML = `<strong>Map legend</strong>
+    <div><i style="background:#2563eb"></i>Selected location</div>
+    <div><i style="background:#ef4444"></i>Live accident</div>
+    <div><i style="background:#f97316"></i>Saved accident</div>
+    <div><i style="background:#15803d"></i>Hospital (H)</div>
+    <div><i style="background:#7e22ce"></i>Police (P)</div>
+    <div><i style="background:#475569"></i>Other responder (R)</div>
+    <small>Lines are straight connections, not road routes.</small>`;
+  return box;
+};
+legend.addTo(map);
+
 // Pin used to choose location before uploading a video
 const selectedLocationMarker = L.marker(defaultLocation, {
   draggable: true,
@@ -52,15 +73,22 @@ function addLiveAccident(data) {
     radius: 10,
   })
     .addTo(map)
-    .bindPopup("Accident detected")
+    .bindPopup(`Accident detected<br>Location: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`)
     .openPopup();
 
   const responders = data.dispatchedResponders || [];
 
   responders.forEach((responder) => {
-    L.marker([responder.lat, responder.lng])
+    const responderLabel = document.createElement("div");
+    const nearest = (data.nearest || []).find(item => item.id === responder._id);
+    const distance = nearest ? ` — ${nearest.distanceKm.toFixed(2)} km straight-line` : '';
+    responderLabel.textContent = `${responder.name} (${responder.type})${distance}`;
+    L.marker([responder.lat, responder.lng], {
+      icon: responderIcon(responder.type),
+      title: `${responder.name} (${responder.type})`,
+    })
       .addTo(map)
-      .bindPopup(`${responder.name} (${responder.type})`);
+      .bindPopup(responderLabel);
 
     L.polyline(
       [
@@ -92,6 +120,15 @@ function addLiveAccident(data) {
     `;
 
   document.getElementById("alertsContainer").prepend(card);
+  const details = document.createElement("div");
+  details.className = "text-xs mt-1";
+  for (const type of ["hospital", "police"]) {
+    const match = (data.nearest || []).find(item => item.type === type);
+    const line = document.createElement("p");
+    line.textContent = match ? `Nearest registered ${type}: ${match.name} (${match.distanceKm.toFixed(2)} km straight-line)` : `No registered ${type} available.`;
+    details.appendChild(line);
+  }
+  card.firstElementChild.appendChild(details);
 }
 
 // Saved history is loaded only when the user opens History
@@ -187,12 +224,13 @@ async function uploadVideo() {
     });
 
     const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Processing failed.");
 
     statusText.innerText = data.data
       ? "Accident detected and sent to control room."
       : "No accident detected.";
   } catch (error) {
     console.error(error);
-    statusText.innerText = "Upload failed.";
+    statusText.innerText = error.message || "Upload failed.";
   }
 }

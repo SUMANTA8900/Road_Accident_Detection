@@ -1,0 +1,8 @@
+[
+  { "name": "Barasat District Hospital", "type": "hospital", "lat": 22.7217575, "lng": 88.4925174 },
+  { "name": "Madhyamgram Rural Hospital", "type": "hospital", "lat": 22.6916870, "lng": 88.4664523 },
+  { "name": "Bengal Neuro Institute Hospital", "type": "hospital", "lat": 22.6739939, "lng": 88.4451998 },
+  { "name": "Cantonment General Hospital", "type": "hospital", "lat": 22.7757297, "lng": 88.3475203 },
+  { "name": "Dum Dum Municipal Specialized Hospital and Cancer Research Centre", "type": "hospital", "lat": 22.6390316, "lng": 88.4150925 },
+  { "name": "Matri Sadan-O-Swasthya Kendra", "type": "hospital", "lat": 22.6442644, "lng": 88.4085334 }
+]

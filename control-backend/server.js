@@ -9,6 +9,7 @@ const axios = require('axios');
 const FormData = require('form-data');
 const fs = require('fs');
 const { Accident, Responder } = require('./db');
+const { responders: demoResponders, nearestByType } = require('./locations');
 
 const app = express();
 const server = http.createServer(app);
@@ -21,16 +22,20 @@ app.use('/uploads', express.static('uploads'));
 
 mongoose.connect(process.env.MONGO_URI).then(async () => {
     console.log('MongoDB Connected');
-    if (await Responder.countDocuments() === 0) {
-        await Responder.insertMany([
-            { name: 'City Hospital', type: 'hospital', lat: 22.720, lng: 88.480 },
-            { name: 'Barasat Police Station', type: 'police', lat: 22.725, lng: 88.475 }
-        ]);
+    for (const responder of demoResponders) {
+        await Responder.updateOne({ name: responder.name, type: responder.type }, { $setOnInsert: responder }, { upsert: true });
     }
-});
+    console.log('Demo responder locations ready');
+}).catch(error => console.error('Database setup failed:', error.message));                                                 
 
 app.post('/api/upload-video', upload.single('video'), async (req, res) => {
     const { lat, lng } = req.body;
+    const latitude = Number(lat), longitude = Number(lng);
+    if (!req.file || lat == null || lng == null || !String(lat).trim() || !String(lng).trim() ||
+        !Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+        if (req.file) fs.unlink(req.file.path, () => {});
+        return res.status(400).json({ error: 'Provide a video and valid coordinates.' });
+    }
     const formData = new FormData();
     formData.append('file', fs.createReadStream(req.file.path));
     
@@ -39,15 +44,18 @@ app.post('/api/upload-video', upload.single('video'), async (req, res) => {
         
         if (aiRes.data.status === 'accident_detected') {
             const responders = await Responder.find();
-            const accident = new Accident({ lat, lng, severity: aiRes.data.severity, evidencePath: aiRes.data.evidence, dispatchedResponders: responders.map(r => r._id) });
+            const nearest = ['hospital', 'police'].map(type => nearestByType(latitude, longitude, responders, type)).filter(Boolean);
+            const accident = new Accident({ lat: latitude, lng: longitude, severity: aiRes.data.severity, evidencePath: aiRes.data.evidence, dispatchedResponders: nearest.map(item => item.responder._id) });
             await accident.save();
             
             const popAccident = await Accident.findById(accident._id).populate('dispatchedResponders');
-            io.emit('new_accident', popAccident);
-            return res.json({ success: true, data: popAccident });
+            const result = { ...popAccident.toObject(), nearest: nearest.map(item => ({ id: String(item.responder._id), type: item.responder.type, name: item.responder.name, distanceKm: item.distanceKm })) };
+            io.emit('new_accident', result);
+            return res.json({ success: true, data: result });
         }
         res.json({ success: true, message: "No accident detected." });
     } catch (e) { res.status(500).json({ error: 'Processing failed' }); }
+    finally { fs.unlink(req.file.path, () => {}); }
 });
 
 app.get('/api/history', async (req, res) => {

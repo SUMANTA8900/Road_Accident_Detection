@@ -9,7 +9,7 @@ An AI-powered student prototype for detecting road accidents in uploaded video a
 - [Tamanesh Das](https://github.com/tamanesh13)
 - [Sumanta Singha](https://github.com/SUMANTA8900)
 - [Ayan Biswas](https://github.com/Ayan45-18)
-- Argha Dhang (https://github.com/ArghaDhang)
+- [Argha Dhang](https://github.com/ArghaDhang)
 
 ## Features
 
@@ -77,7 +77,7 @@ Python packages are listed in `ai-engine/requirements.txt`. Backend dependencies
 Run these commands from a PowerShell terminal in the project root. Replace the example path with the location of your clone.
 
 ```powershell
-cd "C:\path\to\accident-response-project"
+cd "D:\path\to\accident-response-project"
 cd ai-engine
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -87,7 +87,7 @@ python -m pip install -r requirements.txt
 In a separate terminal, install the backend dependencies:
 
 ```powershell
-cd "C:\path\to\accident-response-project\control-backend"
+cd "D:\path\to\accident-response-project\control-backend"
 npm install
 ```
 

@@ -1,0 +1,8 @@
+[
+  { "name": "Barasat Police Station", "type": "police", "lat": 22.725, "lng": 88.475 },
+  { "name": "Duttapukur Police Station", "type": "police", "lat": 22.77411398189453, "lng": 88.52140611313003 },
+  { "name": "Madhyamgram Police Station", "type": "police", "lat": 22.69748578681538, "lng": 88.46647447099748 },
+  { "name": "Nilganj Out Post (Police)", "type": "police", "lat": 22.75638565751555, "lng": 88.44484513690783 },
+  { "name": "New Barrackpore Police Station", "type": "police", "lat": 22.698435985894353, "lng": 88.4469050734878 },
+  { "name": "Ghola Police Station", "type": "police", "lat": 22.704726631338346, "lng": 88.40989284971 }
+]
